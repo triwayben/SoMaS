@@ -38,9 +38,11 @@ end of `src/styles.css` styles.
 
 ## Add the card to a dashboard
 
-1. Open the dashboard, click the pencil icon, then **Add card**.
-2. Search for **SoMaS** and click it. The card is added.
-3. Click **Done**, then the tick to save.
+1. Reload the Home Assistant page once after the integration is set up. This loads the card
+   script in a tab that was already open.
+2. Open the dashboard, click the pencil icon, then **Add card**.
+3. Search for **SoMaS** and click it. The card is added.
+4. Click **Done**, then the tick to save.
 
 In YAML the card is:
 
@@ -49,7 +51,11 @@ type: custom:somas-card
 height: 640px   # optional; a number of pixels or any CSS length, default 640px
 ```
 
-The card fills the height you give it. On a phone, a height of about `70vh` works well.
+The card fills the height you give it. On a phone, a height of about `70vh` works well. You can
+change the height later in the card's visual editor (the pencil on the card).
+
+If **SoMaS** is not in the card list, check **Settings → Dashboards → three-dot menu →
+Resources** for `/somas_static/somas-card.js?v=…`, then reload the page again.
 
 ## Settings
 
@@ -70,12 +76,14 @@ Assistant theme" off if you would rather choose a SoMaS theme inside the card.
 
 ## How it works
 
-The integration serves `frontend/` under `/somas_static`, loads `somas-card.js` on every Home
-Assistant page, and registers a `somas-card` card. The card holds an iframe onto
-`/somas_static/app/index.html` with `?embed=1`, reads the Home Assistant theme's CSS variables, asks
-the integration for its options over the Home Assistant websocket, and posts both to the app as a
-message. The app applies them as CSS variables, so the card follows theme and dark-mode changes
-without a reload.
+The integration serves `frontend/` under `/somas_static` and registers `somas-card.js` as both a
+Lovelace resource (so dashboards wait for it before they render) and an extra frontend module (the
+fallback for YAML-mode dashboards). Both URLs carry the integration version, so an update fetches
+the new card. The card holds an iframe onto `/somas_static/app/index.html` with `?embed=1`, reads
+the Home Assistant theme's CSS variables, asks the integration for its options over the Home
+Assistant websocket, and posts both to the app as a message. The app applies them as CSS
+variables, so the card follows theme and dark-mode changes without a reload. Removing the
+integration removes the stored Lovelace resource.
 
 ## Updating the app copy
 
