@@ -9,11 +9,10 @@ import { accountHash } from "./prefs";
  * to `return_url` with a fresh Music Assistant token in `?code=`. The Music Assistant user it
  * belongs to is the one linked to that Home Assistant user, so everyone lands in their own account.
  *
- * Home Assistant refuses to be shown inside a frame, so when SoMaS is itself embedded (a Home
- * Assistant dashboard card) the login runs in a popup. The popup comes back to this same app, sees
- * it has an opener, hands the token over with postMessage and closes. A browser keeps an embedded
- * page's storage apart from the same address opened on its own, so the token has to travel this
- * way rather than through localStorage.
+ * Inside a dashboard card the same navigation runs in the card's frame, so the token lands in the
+ * storage this frame already uses. Home Assistant's authorize page reads its OAuth parameters from
+ * the window named "ha-main-window"; a frame inside Home Assistant has to take that name, or the
+ * page reads the dashboard address and shows "Invalid redirect URI".
  */
 
 const RETURN_MARK = "somas_auth";
@@ -109,22 +108,14 @@ function isEmbedded(): boolean {
  */
 export async function startHaLogin(server: string): Promise<void> {
   const base = normalizeBaseUrl(server);
-  // A fresh name every time: reusing a sign-in window left open from an earlier try would keep
-  // that window's old opener, which is gone once the dashboard reloaded, and the token would
-  // have nowhere to go.
-  const popup = isEmbedded()
-    ? window.open("about:blank", `somas-ha-login-${Date.now()}`, "popup,width=480,height=720")
-    : null;
-  if (isEmbedded() && !popup) {
-    throw new MasError("The sign-in window was blocked. Allow pop-ups for this page and try again.");
-  }
+  const embedded = isEmbedded();
 
+  // Keep the card's own query (?embed=1&layout=full), so the frame comes back to exactly the
+  // address the card watches for.
   const back = new URL(window.location.href);
-  back.search = "";
-  back.hash = "";
-  // Say how the sign-in started. Only a popup should hand its token to an opener: a tab opened
-  // from a bookmark manager or a dashboard link can have an opener too, and must sign in itself.
-  back.searchParams.set(RETURN_MARK, popup ? "ha-popup" : "ha");
+  back.searchParams.delete("code");
+  back.searchParams.delete(RETURN_MARK);
+  back.searchParams.set(RETURN_MARK, "ha");
   back.searchParams.set("server", base);
 
   try {
@@ -142,10 +133,12 @@ export async function startHaLogin(server: string): Promise<void> {
       );
     }
     if (!url) throw new MasError("Music Assistant did not return a Home Assistant sign-in page");
-    if (popup) popup.location.href = url;
-    else window.location.assign(url);
+    if (embedded) {
+      // Tell Home Assistant's authorize page to read this frame's address, not the dashboard's.
+      window.name = "ha-main-window";
+    }
+    window.location.assign(url);
   } catch (err) {
-    popup?.close();
     if (err instanceof MasError) throw err;
     throw new MasError("Could not reach Music Assistant to start the sign-in");
   }
@@ -164,6 +157,8 @@ export function takeHaLoginReturn(): HaLoginResult | null {
   url.searchParams.delete(RETURN_MARK);
   url.searchParams.delete("code");
   url.searchParams.delete("server");
+  // The frame took the name Home Assistant's authorize page looks for; give it back.
+  if (window.name === "ha-main-window") window.name = "";
   window.history.replaceState(window.history.state, "", url.toString());
   return token && server ? { server, token, viaPopup: mark === "ha-popup" } : null;
 }
