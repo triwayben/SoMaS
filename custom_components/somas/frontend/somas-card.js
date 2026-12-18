@@ -95,6 +95,9 @@ class SomasCard extends HTMLElement {
     this._onMessage = (event) => {
       // The app says it is ready; send it the theme straight away.
       if (event.data && event.data.source === "somas" && event.data.type === "ready") {
+        // The frame is on the same Home Assistant origin, so a Music Assistant sign-in it has
+        // already saved can be shared with the integration and sent straight back.
+        this._captureCredentials();
         this._post(true);
       }
     };
@@ -143,12 +146,36 @@ class SomasCard extends HTMLElement {
     try {
       const answer = await this._hass.callWS({ type: "somas/ma_credentials" });
       if (answer && answer.server && answer.token) {
-        this._ma = { server: String(answer.server), token: String(answer.token) };
-        this._post(true);
+        const server = String(answer.server);
+        const token = String(answer.token);
+        if (!this._ma || this._ma.server !== server || this._ma.token !== token) {
+          this._ma = { server, token };
+          this._post(true);
+        }
       }
     } catch (err) {
       // Try again on a later hass update; music_assistant may still be loading.
       this._maAsked = false;
+    }
+  }
+
+  _captureCredentials() {
+    let server = "";
+    let token = "";
+    try {
+      server = localStorage.getItem("somas.server") || "";
+      token = localStorage.getItem("somas.token") || "";
+    } catch (err) {
+      return;
+    }
+    if (!server || !token) return;
+    if (this._ma && this._ma.server === server && this._ma.token === token) return;
+    this._ma = { server, token };
+    this._post(true);
+    if (this._hass && typeof this._hass.callWS === "function") {
+      void this._hass
+        .callWS({ type: "somas/ma_credentials/save", server, token })
+        .catch(() => {});
     }
   }
 
