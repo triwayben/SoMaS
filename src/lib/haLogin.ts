@@ -133,11 +133,21 @@ export async function startHaLogin(server: string): Promise<void> {
       );
     }
     if (!url) throw new MasError("Music Assistant did not return a Home Assistant sign-in page");
+    let target = url;
     if (embedded) {
+      // This card is served by Home Assistant, so load the authorize page from the same origin.
+      // Music Assistant may name Home Assistant's internal IP instead, and Home Assistant refuses
+      // to show its authorize page in a frame from another origin. The path and query stay the same.
+      try {
+        const auth = new URL(url);
+        target = `${window.location.origin}${auth.pathname}${auth.search}`;
+      } catch {
+        // Keep the address Music Assistant gave if it cannot be parsed.
+      }
       // Tell Home Assistant's authorize page to read this frame's address, not the dashboard's.
       window.name = "ha-main-window";
     }
-    window.location.assign(url);
+    window.location.assign(target);
   } catch (err) {
     if (err instanceof MasError) throw err;
     throw new MasError("Could not reach Music Assistant to start the sign-in");
