@@ -140,7 +140,18 @@ class SomasCard extends HTMLElement {
 
   disconnectedCallback() {
     window.removeEventListener("message", this._onMessage);
-    if (this._frame) this._frame.src = "about:blank";
+    if (!this._frame) return;
+    // Blank the frame so it stops working in the background, and clear the marker so the next
+    // connectedCallback loads it again. Home Assistant moves the card when edit mode ends.
+    delete this._frame.dataset.src;
+    this._frame.src = "about:blank";
+    this._loaded = false;
+    this._last = "";
+    this._frame.classList.remove("somas-ready");
+    if (this._loader) {
+      this._loader.classList.remove("somas-hidden");
+      this._loader.removeAttribute("aria-hidden");
+    }
   }
 
   getCardSize() {
@@ -150,9 +161,12 @@ class SomasCard extends HTMLElement {
 
   _height() {
     const value = this._config.height;
-    if (typeof value === "number" && Number.isFinite(value) && value > 0) return `${value}px`;
-    if (typeof value === "string" && value.trim()) return value.trim();
-    return DEFAULT_HEIGHT;
+    let candidate = "";
+    if (typeof value === "number" && Number.isFinite(value) && value > 0) candidate = `${value}px`;
+    else if (typeof value === "string" && value.trim()) candidate = value.trim();
+    if (!candidate) return DEFAULT_HEIGHT;
+    if (typeof CSS !== "undefined" && !CSS.supports("height", candidate)) return DEFAULT_HEIGHT;
+    return candidate;
   }
 
   _layout() {
@@ -210,16 +224,29 @@ class SomasCard extends HTMLElement {
     this._loaded = false;
     this._frame.classList.remove("somas-ready");
     this._loader.classList.remove("somas-hidden");
+    this._loader.removeAttribute("aria-hidden");
     this._frame.dataset.src = key;
     this._frame.src = key;
     this._last = "";
   }
 
   _onFrameLoad() {
-    if (!this._frame || this._frame.src === "about:blank") return;
+    const frame = this._frame;
+    if (!frame || !frame.dataset.src) return;
+    // Ignore the load of the blank page; only reveal the card once the app itself is loaded.
+    let loaded = frame.src;
+    try {
+      loaded = frame.contentWindow.location.href;
+    } catch (err) {
+      // Fall back to the frame's src when the location cannot be read.
+    }
+    if (loaded === "about:blank" || loaded !== frame.dataset.src) return;
     this._loaded = true;
-    this._frame.classList.add("somas-ready");
-    this._loader.classList.add("somas-hidden");
+    frame.classList.add("somas-ready");
+    if (this._loader) {
+      this._loader.classList.add("somas-hidden");
+      this._loader.setAttribute("aria-hidden", "true");
+    }
     this._post(true);
   }
 
@@ -299,7 +326,9 @@ class SomasCardEditor extends HTMLElement {
   setConfig(config) {
     this._config = config || {};
     if (!this._built) this._build();
-    this._input.value = typeof this._config.height === "string" ? this._config.height : "";
+    const height = this._config.height;
+    this._input.value =
+      typeof height === "string" ? height : Number.isFinite(height) ? `${height}px` : "";
   }
 
   _build() {
