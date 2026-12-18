@@ -136,6 +136,10 @@ class SomasCard extends HTMLElement {
     window.addEventListener("message", this._onMessage);
     this._build();
     this._apply();
+    // Home Assistant builds cards before adding them to the page. The frame can finish loading
+    // while detached, and then its load event never reaches us; check the frame again shortly.
+    window.setTimeout(() => this._onFrameLoad(), 150);
+    window.setTimeout(() => this._onFrameLoad(), 800);
   }
 
   disconnectedCallback() {
@@ -232,7 +236,7 @@ class SomasCard extends HTMLElement {
 
   _onFrameLoad() {
     const frame = this._frame;
-    if (!frame || !frame.dataset.src) return;
+    if (!frame || !frame.dataset.src || !frame.isConnected) return;
     // Ignore the load of the blank page; only reveal the card once the app itself is loaded.
     let loaded = frame.src;
     try {
