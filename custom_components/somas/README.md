@@ -1,58 +1,87 @@
 # SoMaS for Home Assistant
 
-This is the Home Assistant part of SoMaS. It puts the SoMaS web app in Home Assistant's
-sidebar as a panel, with settings in the UI and colours, corner shape and layout that follow the
-Home Assistant theme.
+This is the Home Assistant part of SoMaS. It adds SoMaS to a dashboard as a card, with settings in
+the UI and colours, corner shape and layout that follow the Home Assistant theme.
 
-It belongs with the SoMaS app, but it is its own piece: it has its own files, outside the app's
-`src/` folder. It is kept at the top of the repository in `custom_components/somas` because HACS
-only looks for an integration there.
+It is self-contained: the built SoMaS app is inside this folder, and Home Assistant serves it. You
+do not need the SoMaS container, and there is no address to enter. You still need your Music
+Assistant server, and you sign in to it on the Connect screen inside the card, as in the app.
+
+It belongs with the SoMaS app, but it is its own piece. It is kept at the top of the repository in
+`custom_components/somas` because HACS only looks for an integration there.
 
 ## What is in this folder
 
 | File | What it does |
 | --- | --- |
-| `__init__.py` | Sets up the integration: serves the panel script, adds the sidebar panel, reloads when options change. |
+| `__init__.py` | Sets up the integration: serves the app and the card script, answers the card's settings request, and removes the old sidebar panel an earlier version used. |
 | `config_flow.py` | The screens for adding the integration and changing its options. |
 | `const.py` | Shared names and default values. |
 | `manifest.json` | Tells Home Assistant what the integration is and what it needs. |
-| `frontend/somas-panel.js` | The sidebar panel element. It holds the app in a frame and passes the Home Assistant theme to it. |
+| `frontend/somas-card.js` | The dashboard card. It holds the app in a frame and passes the Home Assistant theme to it. |
+| `frontend/app/` | The built SoMaS web app that Home Assistant serves. Made by `npm run build:ha` in the repository root. |
 | `translations/en.json` | The words shown in the setup screens. |
 
-Two files sit beside it, one step up in the repository: `hacs.json` (what HACS reads, and it must
-stay at the top), and the app side of the colour bridge, `src/lib/hostTheme.ts`, which
-`src/main.tsx` starts and the end of `src/styles.css` styles.
+`hacs.json` sits one step up in the repository (what HACS reads, and it must stay at the top).
+The app side of the colour bridge is `src/lib/hostTheme.ts`, which `src/main.tsx` starts and the
+end of `src/styles.css` styles.
 
 ## Install
 
-1. Copy `custom_components/somas` into your Home Assistant `config/custom_components/` folder
-   (or add this repository as a HACS custom repository of type *Integration* and install it).
-2. Restart Home Assistant.
+1. Add this repository to HACS as a custom repository of type *Integration* (HACS → three-dot menu
+   → **Custom repositories**), or copy `custom_components/somas` into your Home Assistant
+   `config/custom_components/` folder.
+2. Download and install **SoMaS** in HACS (or copy the folder), then restart Home Assistant.
 3. Go to **Settings → Devices & services → Add integration → SoMaS**.
-4. Enter the address of the SoMaS web app (for example `192.168.1.20:8080`) and a sidebar name.
-   The panel appears in the sidebar as soon as the entry is saved.
+4. Click **Submit**. There is nothing to fill in: the app comes with the integration, and the old
+   sidebar entry is removed.
+
+## Add the card to a dashboard
+
+1. Open the dashboard, click the pencil icon, then **Add card**.
+2. Search for **SoMaS** and click it. The card is added.
+3. Click **Done**, then the tick to save.
+
+In YAML the card is:
+
+```yaml
+type: custom:somas-card
+height: 640px   # optional; a number of pixels or any CSS length, default 640px
+```
+
+The card fills the height you give it. On a phone, a height of about `70vh` works well.
 
 ## Settings
 
-Open the integration's **Configure** button for the panel options:
+Open the integration's **Configure** button on **Settings → Devices & services → SoMaS** for the
+card options:
 
 | Option | What it does |
 | --- | --- |
-| Name in the sidebar | The label next to the panel icon. |
-| Sidebar icon | Any `mdi:` icon name, for example `mdi:speaker-wireless`. |
-| Take colours from the Home Assistant theme | On by default. The panel reads the current theme's background, card, text and accent colours and passes them to the app, so switching themes or dark mode restyles it live. |
+| Take colours from the Home Assistant theme | On by default. The card reads the current theme's background, card, text and accent colours and passes them to the app, so switching themes or dark mode restyles it live. |
 | Accent colour | Optional `#rrggbb`. Empty follows the theme's primary colour. |
 | Corner radius | Pixels for the app's card corners. `-1` follows the theme's card radius. |
-| Layout | `full` fills the whole panel; `frame` keeps the phone-shaped frame centred on wide screens. |
+| Layout | `full` fills the card; `frame` keeps the phone-shaped frame centred on wide screens. |
 
 These are the only host-side choices: the app's own settings (rooms, order, guest code, theme
-picker) stay in the app's Settings screen. When the panel takes colours from Home Assistant, the
+picker) stay in the app's Settings screen. When the card takes colours from Home Assistant, the
 app's inline theme override wins over its own theme picker, so pick "Take colours from the Home
-Assistant theme" off if you would rather choose a SoMaS theme inside the panel.
+Assistant theme" off if you would rather choose a SoMaS theme inside the card.
 
 ## How it works
 
-The integration serves one small JavaScript module (`frontend/somas-panel.js`) and registers a
-`panel_custom` panel. That element holds an iframe to the SoMaS address with `?embed=1`, reads the
-Home Assistant theme's CSS variables, and posts them to the app as a message. The app applies them
-as CSS variables, so the panel follows theme and dark-mode changes without a reload.
+The integration serves `frontend/` under `/somas_static`, loads `somas-card.js` on every Home
+Assistant page, and registers a `somas-card` card. The card holds an iframe onto
+`/somas_static/app/index.html` with `?embed=1`, reads the Home Assistant theme's CSS variables, asks
+the integration for its options over the Home Assistant websocket, and posts both to the app as a
+message. The app applies them as CSS variables, so the card follows theme and dark-mode changes
+without a reload.
+
+## Updating the app copy
+
+The app inside `frontend/app/` is a build of the files in `src/`. After a change to the app, run
+this in the repository root and commit the result:
+
+```bash
+npm run build:ha
+```

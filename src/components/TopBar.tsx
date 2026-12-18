@@ -36,14 +36,14 @@ export function TopBar({
                 version whose ink is light. Only one is displayed, so neither costs any layout. */}
             <img
               className="topbar__mark topbar__mark--onlight"
-              src="/icons/icon-transparent-512.png"
+              src={`${import.meta.env.BASE_URL}icons/icon-transparent-512.png`}
               alt=""
               width={72}
               height={72}
             />
             <img
               className="topbar__mark topbar__mark--ondark"
-              src="/icons/icon-light-512.png"
+              src={`${import.meta.env.BASE_URL}icons/icon-light-512.png`}
               alt=""
               width={72}
               height={72}

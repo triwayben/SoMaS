@@ -2,33 +2,24 @@
   "config": {
     "step": {
       "user": {
-        "title": "SoMaS panel",
-        "description": "Give the address of the SoMaS web app. It goes in Home Assistant's sidebar as a full panel.",
-        "data": {
-          "url": "SoMaS address",
-          "title": "Name in the sidebar"
-        }
+        "title": "SoMaS",
+        "description": "Adds the SoMaS card to Home Assistant. The app comes with the integration, so there is no address to enter. After this, add the SoMaS card to a dashboard."
       }
     },
-    "error": {
-      "cannot_connect": "Could not reach SoMaS at that address. Check the address and that the app answers in a browser."
-    },
     "abort": {
-      "already_configured": "SoMaS is already set up at that address."
+      "already_configured": "SoMaS is already set up."
     }
   },
   "options": {
     "step": {
       "init": {
-        "title": "SoMaS panel settings",
-        "description": "Sidebar entry, theme colours, corner shape and layout.",
+        "title": "SoMaS card settings",
+        "description": "Theme colours, corner shape and layout for the SoMaS card.",
         "data": {
-          "title": "Name in the sidebar",
-          "icon": "Sidebar icon (mdi:speaker-wireless)",
           "follow_theme": "Take colours from the Home Assistant theme",
           "accent": "Accent colour (optional, e.g. #03a9f4; empty follows Home Assistant)",
           "radius": "Corner radius in pixels (-1 follows the Home Assistant theme)",
-          "layout": "Layout (full fills the panel; frame keeps the phone shape on wide screens)"
+          "layout": "Layout (full fills the card; frame keeps the phone shape on wide screens)"
         }
       }
     }

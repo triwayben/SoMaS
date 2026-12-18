@@ -2,18 +2,17 @@
 
 DOMAIN = "somas"
 
-# Where the sidebar panel lives and where its frontend module is served from.
-PANEL_URL_PATH = "somas"
+# Where the built app and the dashboard card are served from. The app is the folder "app" inside
+# the integration's "frontend" folder; the card is the single file next to it.
 STATIC_URL = "/somas_static"
-FRONTEND_SCRIPT = "somas-panel.js"
+CARD_SCRIPT = "somas-card.js"
+
+# The sidebar panel an earlier version of this integration registered; removed on setup.
+OLD_PANEL_URL_PATH = "somas"
 
 DEFAULT_TITLE = "SoMaS"
-DEFAULT_ICON = "mdi:speaker-wireless"
 DEFAULT_LAYOUT = "full"
 
-CONF_URL = "url"
-CONF_TITLE = "title"
-CONF_ICON = "icon"
 CONF_FOLLOW_THEME = "follow_theme"
 CONF_ACCENT = "accent"
 CONF_RADIUS = "radius"

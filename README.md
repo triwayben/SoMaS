@@ -14,8 +14,8 @@ host, and your token stays in this browser's `localStorage`.
 
 - `src/`, `public/`, `index.html` — the SoMaS web app.
 - `deploy/proxy/` — the guest proxy that sits in front of Music Assistant.
-- `custom_components/somas/` — the Home Assistant integration. It is its own part, with its own
-  [README](custom_components/somas/README.md).
+- `custom_components/somas/` — the Home Assistant integration and its dashboard card, with the
+  built app inside it. It is its own part, with its own [README](custom_components/somas/README.md).
 
 ## Run it
 
@@ -504,12 +504,14 @@ in Room settings.
 ## Home Assistant
 
 The Home Assistant integration is its own part of this repository, in
-[`custom_components/somas`](custom_components/somas/README.md). It puts SoMaS in Home Assistant's
-sidebar as a panel, with settings in the UI and colours, corner shape and layout that follow the
-Home Assistant theme.
+[`custom_components/somas`](custom_components/somas/README.md). It adds SoMaS to a dashboard as a
+card, with settings in the UI and colours, corner shape and layout that follow the Home Assistant
+theme. The app comes inside the integration and Home Assistant serves it, so the SoMaS container
+is not needed and there is no address to enter.
 
 To install it, add this repository to HACS as a custom repository of type *Integration* (or copy
 `custom_components/somas` into your Home Assistant `config/custom_components/` folder), restart
-Home Assistant, then go to **Settings → Devices & services → Add integration → SoMaS** and enter
-the address of the SoMaS web app. The options, and how the colours reach the app, are in
+Home Assistant, then go to **Settings → Devices & services → Add integration → SoMaS** and click
+**Submit**. Then add the **SoMaS** card to a dashboard from **Add card**. The card options, and
+how the colours reach the app, are in
 [`custom_components/somas/README.md`](custom_components/somas/README.md).
