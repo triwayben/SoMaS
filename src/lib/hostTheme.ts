@@ -19,6 +19,40 @@ export interface HostTheme {
   /** Corner radius in pixels, or null to keep the app's own. */
   radius?: number | null;
   layout?: "full" | "frame";
+  /** Music Assistant server and token the Home Assistant integration already uses. */
+  maServer?: string;
+  maToken?: string;
+}
+
+export interface HostCredentials {
+  server: string;
+  token: string;
+}
+
+let hostCredentials: HostCredentials | null = null;
+const credentialListeners = new Set<(credentials: HostCredentials) => void>();
+
+/** The Music Assistant credentials the hosting card last sent, if any. */
+export function getHostCredentials(): HostCredentials | null {
+  return hostCredentials;
+}
+
+/** Calls the handler when the hosting card sends Music Assistant credentials. */
+export function onHostCredentials(handler: (credentials: HostCredentials) => void): () => void {
+  credentialListeners.add(handler);
+  return () => {
+    credentialListeners.delete(handler);
+  };
+}
+
+function readCredentials(payload: unknown): HostCredentials | null {
+  if (!payload || typeof payload !== "object") return null;
+  const data = payload as Partial<HostTheme>;
+  if (data.source !== "somas-host" || data.type !== "theme") return null;
+  if (typeof data.maServer !== "string" || typeof data.maToken !== "string") return null;
+  const server = data.maServer.trim();
+  const token = data.maToken.trim();
+  return server && token ? { server, token } : null;
 }
 
 /** Message field name → the CSS variable it fills. */
@@ -104,5 +138,10 @@ export function installHostBridge(): void {
 
   window.addEventListener("message", (event) => {
     applyHostTheme(event.data);
+    const credentials = readCredentials(event.data);
+    if (credentials) {
+      hostCredentials = credentials;
+      for (const listener of credentialListeners) listener(credentials);
+    }
   });
 }

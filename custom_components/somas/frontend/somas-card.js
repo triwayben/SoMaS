@@ -89,6 +89,8 @@ class SomasCard extends HTMLElement {
     this._last = "";
     this._loaded = false;
     this._origin = APP_URL.origin;
+    this._ma = null;
+    this._maAsked = false;
 
     this._onMessage = (event) => {
       // The app says it is ready; send it the theme straight away.
@@ -114,7 +116,10 @@ class SomasCard extends HTMLElement {
 
   set hass(hass) {
     this._hass = hass;
-    if (!this._options && hass && typeof hass.callWS === "function") void this._loadOptions();
+    if (hass && typeof hass.callWS === "function") {
+      if (!this._options) void this._loadOptions();
+      if (!this._ma) void this._loadCredentials();
+    }
     this._post(false);
   }
 
@@ -130,6 +135,21 @@ class SomasCard extends HTMLElement {
     }
     this._apply();
     this._post(true);
+  }
+
+  async _loadCredentials() {
+    if (this._maAsked) return;
+    this._maAsked = true;
+    try {
+      const answer = await this._hass.callWS({ type: "somas/ma_credentials" });
+      if (answer && answer.server && answer.token) {
+        this._ma = { server: String(answer.server), token: String(answer.token) };
+        this._post(true);
+      }
+    } catch (err) {
+      // Try again on a later hass update; music_assistant may still be loading.
+      this._maAsked = false;
+    }
   }
 
   connectedCallback() {
@@ -278,6 +298,11 @@ class SomasCard extends HTMLElement {
       family: dark ? "dark" : "light",
       layout: this._layout(),
     };
+
+    if (this._ma) {
+      payload.maServer = this._ma.server;
+      payload.maToken = this._ma.token;
+    }
 
     if (follow) {
       for (const key of Object.keys(HA_VARS)) {

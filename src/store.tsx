@@ -23,6 +23,7 @@ import type {
 import { permissionsFrom, UNRESTRICTED, type Permissions } from "./lib/permissions";
 import { leaderOf, queueFor } from "./lib/players";
 import { accountHash as hashAccount, readPrefJson, scopedKey, setPrefScope, writePrefJson } from "./lib/prefs";
+import { getHostCredentials, onHostCredentials, type HostCredentials } from "./lib/hostTheme";
 import { clearLaunchHash, readLaunch, rememberGuest } from "./lib/shareLinks";
 import {
   handHaLoginToOpener,
@@ -74,7 +75,7 @@ interface ConnectOptions {
 }
 
 export interface AppActions {
-  connect: (options: ConnectOptions) => Promise<void>;
+  connect: (options: ConnectOptions) => Promise<boolean>;
   connectDemo: () => Promise<void>;
   disconnect: () => void;
   selectPlayer: (playerId: string) => void;
@@ -358,7 +359,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
           base = normalizeBaseUrl(baseUrl);
         } catch (err) {
           setState((prev) => ({ ...prev, phase: "error", error: (err as Error).message }));
-          return;
+          return false;
         }
       }
       // Layout, theme and pins belong to one server *and* one account, so point the preference
@@ -379,7 +380,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         backend = demo ? createDemoBackend() : new MasBackend(base, token);
       } catch (err) {
         setState((prev) => ({ ...prev, phase: "error", error: (err as Error).message }));
-        return;
+        return false;
       }
       backendRef.current = backend;
 
@@ -419,6 +420,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         }
         const permissions = await readPermissions(backend);
         setState((prev) => ({ ...prev, serverInfo: info, baseUrl: base, permissions }));
+        return true;
       } catch (err) {
         backend.close();
         backendRef.current = null;
@@ -434,6 +436,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
             ? "That guest code did not sign in. It may be out of date — ask for a new one, or type the guest key by hand."
             : (err as Error).message || "Could not connect",
         }));
+        return false;
       }
     },
     [handleEvent, hydrate, teardown],
@@ -462,6 +465,38 @@ export function AppProvider({ children }: { children: ReactNode }) {
     localStorage.removeItem(STORAGE.account);
     setState(initialState);
   }, [teardown]);
+
+  // Connect with the Music Assistant server the Home Assistant card passed along. The card is
+  // already behind a signed-in Home Assistant user, so inside a dashboard this is all it takes.
+  const hostTrying = useRef(false);
+  const tryHostConnect = useCallback(
+    async (credentials: HostCredentials | null): Promise<boolean> => {
+      if (!credentials || hostTrying.current) return false;
+      hostTrying.current = true;
+      try {
+        return await connect({
+          baseUrl: credentials.server,
+          token: credentials.token,
+          remember: true,
+        });
+      } finally {
+        hostTrying.current = false;
+      }
+    },
+    [connect],
+  );
+
+  // The card fetches the credentials from Home Assistant after the app has loaded; pick them up
+  // whenever nothing else is connected.
+  useEffect(() => {
+    return onHostCredentials((credentials) => {
+      if (localStorage.getItem(STORAGE.demo) === "1") return;
+      if (localStorage.getItem(STORAGE.server) && localStorage.getItem(STORAGE.token)) return;
+      const phase = stateRef.current.phase;
+      if (phase !== "welcome" && phase !== "error") return;
+      void tryHostConnect(credentials);
+    });
+  }, [tryHostConnect]);
 
   // Restore a previous session on first load, or follow the code someone scanned.
   useEffect(() => {
@@ -495,7 +530,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
       if (demo) {
         void connect({ demo: true });
       } else if (server) {
-        void connect({ baseUrl: server, token, accountHash });
+        const connected = await connect({ baseUrl: server, token, accountHash });
+        if (!connected && !cancelled) {
+          // The saved token may be out of date; the card's copy from Home Assistant is current.
+          const fresh = getHostCredentials();
+          if (fresh) await tryHostConnect(fresh);
+        }
+      } else {
+        const host = getHostCredentials();
+        if (host) await tryHostConnect(host);
       }
     })();
     return () => {

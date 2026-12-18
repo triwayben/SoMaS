@@ -193,6 +193,29 @@ async def _async_ws_config(
     connection.send_result(msg["id"], _options_dict(entries[0] if entries else None))
 
 
+@websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/ma_credentials"})
+@websocket_api.async_response
+async def _async_ws_ma_credentials(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict[str, Any]
+) -> None:
+    """Share the Music Assistant server the official integration already uses.
+
+    A dashboard card is already behind a signed-in Home Assistant user, who has linked Music
+    Assistant through Home Assistant's own Music Assistant integration. Reusing that entry's
+    address and token lets the card open straight into the app, instead of asking for a second
+    sign-in to Music Assistant.
+    """
+    for domain in ("music_assistant", "mass"):
+        for entry in hass.config_entries.async_entries(domain):
+            values = {**entry.data, **entry.options}
+            server = str(values.get("url") or values.get("host") or "").strip()
+            token = str(values.get("token") or "").strip()
+            if server and token:
+                connection.send_result(msg["id"], {"server": server, "token": token})
+                return
+    connection.send_result(msg["id"], None)
+
+
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Serve the app and the card, and clear the old sidebar panel."""
     await _async_register_static(hass)
@@ -202,6 +225,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     if not hass.data.get(_WS_KEY):
         websocket_api.async_register_command(hass, _async_ws_config)
+        websocket_api.async_register_command(hass, _async_ws_ma_credentials)
         hass.data[_WS_KEY] = True
 
     entry.async_on_unload(entry.add_update_listener(_async_options_updated))
