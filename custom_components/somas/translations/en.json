@@ -1,0 +1,36 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "SoMaS panel",
+        "description": "Give the address of the SoMaS web app. It goes in Home Assistant's sidebar as a full panel.",
+        "data": {
+          "url": "SoMaS address",
+          "title": "Name in the sidebar"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach SoMaS at that address. Check the address and that the app answers in a browser."
+    },
+    "abort": {
+      "already_configured": "SoMaS is already set up at that address."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "SoMaS panel settings",
+        "description": "Sidebar entry, theme colours, corner shape and layout.",
+        "data": {
+          "title": "Name in the sidebar",
+          "icon": "Sidebar icon (mdi:speaker-wireless)",
+          "follow_theme": "Take colours from the Home Assistant theme",
+          "accent": "Accent colour (optional, e.g. #03a9f4; empty follows Home Assistant)",
+          "radius": "Corner radius in pixels (-1 follows the Home Assistant theme)",
+          "layout": "Layout (full fills the panel; frame keeps the phone shape on wide screens)"
+        }
+      }
+    }
+  }
+}

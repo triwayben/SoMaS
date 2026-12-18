@@ -4555,3 +4555,25 @@ button.group-row__main:disabled {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ------------------------------- inside a host ---------------------------- */
+
+/* Embedded in Home Assistant (or any host page): fill the frame the host gives us, and let the
+   host's theme colours, supplied as CSS variables, decide how the page looks. A `frame` layout
+   keeps the phone-shaped desktop frame; `full` spreads the app across the whole panel. */
+:root[data-embed="1"][data-embed-layout="full"] body {
+  background: var(--bg);
+  background-image: none;
+  overflow: hidden;
+}
+
+:root[data-embed="1"][data-embed-layout="full"] .app,
+:root[data-embed="1"][data-embed-layout="full"] body .app {
+  max-width: none;
+  height: var(--app-height, 100dvh);
+  height: 100dvh;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
