@@ -1,0 +1,428 @@
+/* ------------------------- embedded card: small tiles --------------------- */
+/* The Home Assistant card keeps the SoMaS home screen, player bubble and dock.
+   These rules only tighten spacing and scale controls so the same pieces fit
+   a narrow tile, a short tile or a small square. Nothing here replaces the
+   card design: every rule changes size, spacing or line wrapping. */
+
+/* Narrow tile: 180x360 and smaller. */
+@media (max-width: 280px) {
+  :root[data-embed="1"][data-embed-layout="full"] .topbar {
+    padding: 5px 6px 2px;
+    gap: 3px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .topbar__brand {
+    gap: 4px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .topbar__mark {
+    width: 30px;
+    height: 30px;
+    margin: -4px -3px -4px -4px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .topbar__wordmark {
+    font-size: 17px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .topbar .pill {
+    height: 16px;
+    padding: 0 5px;
+    font-size: 7.5px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .topbar .icon-btn {
+    width: 26px;
+    height: 26px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .topbar .icon-btn svg {
+    width: 15px;
+    height: 15px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .app__scroll,
+  :root[data-embed="1"][data-embed-layout="full"] .app__scroll.has-tabs {
+    flex: none;
+    height: calc(100% - 110px);
+    padding-bottom: 0;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .section {
+    margin-top: 8px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .section__head {
+    padding: 0 8px 4px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .section__title {
+    font-size: 12px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .section__action--arrange {
+    padding: 1px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .section__action--arrange svg {
+    width: 14px;
+    height: 14px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .service-rail__track {
+    gap: 10px;
+    padding: 0 8px 2px;
+    scroll-padding-left: 8px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .service-rail .service {
+    gap: 4px;
+    padding: 1px 0 2px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .service-mark {
+    zoom: 0.72;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .service__name {
+    font-size: 9px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .rail__track {
+    gap: 8px;
+    padding: 1px 8px 4px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .card,
+  :root[data-embed="1"][data-embed-layout="full"] .card--surface {
+    flex-basis: 92px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .card__art {
+    width: 92px;
+    height: 92px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .card__title {
+    margin-top: 4px;
+    font-size: 10.5px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .card__sub {
+    font-size: 9.5px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .dock {
+    bottom: 4px;
+    gap: 4px;
+    padding: 0 6px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .bubble {
+    padding: 7px 8px 5px;
+    border-radius: 18px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .bubble__progress {
+    left: 13px;
+    right: 13px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .bubble__row {
+    gap: 4px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .bubble__row--volume {
+    gap: 3px;
+    margin-top: 1px;
+    padding: 0;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .bubble__art {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .bubble__meta {
+    gap: 1px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .bubble__title {
+    gap: 3px;
+    align-items: flex-start;
+    font-size: 10.5px;
+    line-height: 1.12;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .bubble__title-text {
+    white-space: normal;
+    overflow: hidden;
+    text-overflow: clip;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .bubble__badge {
+    height: 12px;
+    min-width: 13px;
+    padding: 0 3px;
+    border-radius: 4px;
+    font-size: 7px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .bubble__signal {
+    width: 9px;
+    height: 9px;
+    margin-top: 2px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .bubble__sub {
+    font-size: 9px;
+    line-height: 1.15;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .bubble__group {
+    width: 20px;
+    height: 20px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .bubble__group svg {
+    width: 12px;
+    height: 12px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .bubble__count {
+    top: -4px;
+    right: -4px;
+    min-width: 11px;
+    height: 11px;
+    padding: 0 2px;
+    border-radius: 6px;
+    font-size: 7px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .bubble__play {
+    width: 30px;
+    height: 30px;
+    border-width: 1.2px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .bubble__play svg {
+    width: 14px;
+    height: 14px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .bubble__icon {
+    width: 19px;
+    height: 19px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .bubble__icon svg {
+    width: 12px;
+    height: 12px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .bubble__row--volume .slider {
+    height: 16px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .bubble__row--volume .slider__track {
+    height: 4px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .bubble__row--volume .slider__thumb {
+    width: 9px;
+    height: 9px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .dock__nav {
+    gap: 5px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .nav-pill {
+    padding: 2px;
+    gap: 1px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .nav-item {
+    height: 26px;
+    gap: 1px;
+    font-size: 8px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .nav-item svg {
+    width: 13px;
+    height: 13px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .nav-search {
+    width: 30px;
+    height: 30px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .nav-search svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+/* Short tile: 360x180 and other strips under 241px tall. */
+@media (max-height: 240px) and (min-width: 281px) {
+  :root[data-embed="1"][data-embed-layout="full"] .topbar {
+    padding: 4px 14px 1px;
+    gap: 4px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .topbar__brand {
+    gap: 5px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .topbar__mark {
+    width: 32px;
+    height: 32px;
+    margin: -4px -3px -4px -4px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .topbar__wordmark {
+    font-size: 18px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .topbar .pill {
+    height: 17px;
+    padding: 0 6px;
+    font-size: 8px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .topbar .icon-btn {
+    width: 28px;
+    height: 28px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .topbar .icon-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .app__scroll,
+  :root[data-embed="1"][data-embed-layout="full"] .app__scroll.has-tabs {
+    flex: none;
+    height: calc(100% - 92px);
+    padding-bottom: 0;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .section {
+    margin-top: 3px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .section__head {
+    padding: 0 12px 2px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .section__title {
+    font-size: 12px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .section__action--arrange {
+    padding: 1px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .section__action--arrange svg {
+    width: 14px;
+    height: 14px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .service-rail__track {
+    gap: 14px;
+    padding: 0 12px 2px;
+    scroll-padding-left: 12px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .service-rail .service {
+    gap: 5px;
+    padding: 1px 0 2px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .service-mark {
+    zoom: 0.68;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .service__name {
+    font-size: 9.5px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .rail__track {
+    gap: 10px;
+    padding: 1px 12px 4px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .card,
+  :root[data-embed="1"][data-embed-layout="full"] .card--surface {
+    flex-basis: 100px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .card__art {
+    width: 100px;
+    height: 100px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .card__title {
+    margin-top: 4px;
+    font-size: 11px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .card__sub {
+    font-size: 10px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .dock {
+    bottom: 4px;
+    gap: 5px;
+    padding: 0 8px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .bubble {
+    padding: 4px 9px 3px;
+    border-radius: 18px;
+    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45);
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .bubble__progress {
+    left: 16px;
+    right: 16px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .bubble__row {
+    gap: 7px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .bubble__row--volume {
+    gap: 4px;
+    margin-top: 1px;
+    padding: 0 1px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .bubble__art {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .bubble__title {
+    font-size: 11.5px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .bubble__sub {
+    font-size: 9.2px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .bubble__group {
+    width: 18px;
+    height: 18px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .bubble__group svg {
+    width: 11px;
+    height: 11px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .bubble__count {
+    top: -5px;
+    right: -5px;
+    min-width: 12px;
+    height: 12px;
+    font-size: 7.5px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .bubble__play {
+    width: 28px;
+    height: 28px;
+    border-width: 1.2px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .bubble__play svg {
+    width: 13px;
+    height: 13px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .bubble__icon {
+    width: 17px;
+    height: 17px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .bubble__icon svg {
+    width: 11px;
+    height: 11px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .bubble__row--volume .slider {
+    height: 14px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .bubble__row--volume .slider__track {
+    height: 4px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .bubble__row--volume .slider__thumb {
+    width: 8px;
+    height: 8px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .dock__nav {
+    gap: 6px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .nav-pill {
+    padding: 2px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .nav-item {
+    height: 22px;
+    gap: 0;
+    font-size: 7.5px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .nav-item svg {
+    width: 11px;
+    height: 11px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .nav-search {
+    width: 26px;
+    height: 26px;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .nav-search svg {
+    width: 13px;
+    height: 13px;
+  }
+}
+
+/* Small square: 180x180. No room for the home lists; keep the brand, bubble and dock. */
+@media (max-width: 280px) and (max-height: 240px) {
+  :root[data-embed="1"][data-embed-layout="full"] .app__scroll,
+  :root[data-embed="1"][data-embed-layout="full"] .app__scroll.has-tabs {
+    height: 34px;
+    overflow: hidden;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .app__scroll .section,
+  :root[data-embed="1"][data-embed-layout="full"] .app__scroll .home__foot {
+    display: none;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .dock {
+    top: 34px;
+    bottom: 6px;
+    justify-content: center;
+  }
+  :root[data-embed="1"][data-embed-layout="full"] .bubble {
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+  }
+}

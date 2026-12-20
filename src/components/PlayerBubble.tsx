@@ -34,7 +34,7 @@ export function PlayerBubble({ onOpen, onGroup, onSettings }: PlayerBubbleProps)
   const player = leaderOf(app.players, app.selectedId);
   const queue = queueFor(app.players, app.queues, app.selectedId);
   const current = queue?.current_item;
-  const playing = playbackState(player) === "playing" || queue?.state === "playing";
+  const playing = queue?.state ? queue.state === "playing" : playbackState(player) === "playing";
   const duration = current?.duration ?? 0;
   // Re-render once a second so the bar advances even between server updates.
   useTicker(playing);
