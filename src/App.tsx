@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { BottomNav } from "./components/BottomNav";
+import { CardView } from "./components/CardView";
 import { Icon } from "./components/Icon";
 import { GroupSheet } from "./components/GroupSheet";
 import { PlayerBubble } from "./components/PlayerBubble";
@@ -170,6 +171,12 @@ function Shell() {
         {incomingSheet}
       </>
     );
+  }
+
+  // Inside a Home Assistant dashboard card the frame is the whole card: show the compact player
+  // layout that fits the tile instead of the phone-shaped app shell.
+  if (document.documentElement.dataset.embed === "1") {
+    return <CardView />;
   }
 
   const content = (() => {

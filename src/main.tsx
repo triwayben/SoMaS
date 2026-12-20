@@ -5,6 +5,7 @@ import App from "./App";
 import { installHostBridge } from "./lib/hostTheme";
 import { watchForUpdates } from "./lib/updates";
 import "./styles.css";
+import "./styles-cardview.css";
 
 // Before the first render, so an embedded page starts in the host's layout and colours.
 installHostBridge();

@@ -1,0 +1,669 @@
+/* ------------------------------ dashboard card ---------------------------- */
+
+/* The card is its own container: every rule below reads the card's real width and height, so one
+   layout serves a 180x180 square tile, a short wide strip, a tall narrow tile and a large panel. */
+.cardview {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  container-type: size;
+  container-name: somas-card;
+}
+
+.cardview .cover-glow {
+  inset: -35%;
+  opacity: 0.24;
+}
+
+:root[data-family="light"] .cardview .cover-glow {
+  opacity: 0.14;
+}
+
+.cardview__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: clamp(10px, 3.4cqw, 20px);
+  gap: clamp(6px, 1.8cqh, 14px);
+  overflow: hidden;
+}
+
+.cardview__bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  min-height: 30px;
+}
+
+.cardview__room {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 70%;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-line, var(--line));
+  background: var(--glass);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  backdrop-filter: blur(14px);
+}
+
+.cardview__room svg {
+  flex: none;
+  opacity: 0.7;
+}
+
+.cardview__roomname {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cardview__spacer {
+  flex: 1;
+}
+
+.cardview__brand {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+.cardview__iconbtn {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-2);
+}
+
+.cardview__iconbtn:hover {
+  background: var(--line);
+  color: var(--text);
+}
+
+.cardview__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  justify-content: center;
+  gap: clamp(6px, 1.8cqh, 14px);
+}
+
+.cardview__art {
+  width: min(calc(100cqh - 280px), calc(100cqw - 40px), 420px);
+  height: min(calc(100cqh - 280px), calc(100cqw - 40px), 420px);
+  flex: none;
+  align-self: center;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--card);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.cardview__artplaceholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: var(--text-2);
+}
+
+.cardview__meta {
+  min-width: 0;
+  text-align: center;
+}
+
+.cardview__kicker {
+  display: none;
+  min-width: 0;
+  margin-bottom: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.cardview__title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font-size: clamp(16px, 4.2cqw, 23px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.cardview__sub {
+  margin-top: 3px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: clamp(11.5px, 2.8cqw, 14.5px);
+  color: var(--text-2);
+}
+
+.cardview__seek {
+  flex: none;
+}
+
+.cardview__seek .slider {
+  height: 24px;
+}
+
+.cardview__seek .slider__track {
+  height: 4px;
+  background: var(--line-strong);
+}
+
+.cardview__seek .slider__fill,
+.cardview__seek .slider__thumb {
+  background: var(--accent);
+}
+
+.cardview__seek .slider__thumb {
+  opacity: 1;
+  width: 10px;
+  height: 10px;
+}
+
+.cardview__times {
+  display: flex;
+  justify-content: space-between;
+  margin-top: -2px;
+  font-size: 10.5px;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.cardview__progress {
+  position: relative;
+  height: 3px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--line-strong);
+}
+
+.cardview__progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+
+.cardview__seek--empty .cardview__progress {
+  opacity: 0.5;
+}
+
+.cardview__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 6cqw, 28px);
+  flex: none;
+}
+
+.cardview__ctrl {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  opacity: 0.82;
+}
+
+.cardview__ctrl:hover {
+  background: var(--line);
+  opacity: 1;
+}
+
+.cardview__play {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
+  transition: transform 0.12s ease;
+}
+
+.cardview__play:active {
+  transform: scale(0.94);
+}
+
+.cardview__volume {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  padding: 0 2px;
+}
+
+.cardview__volume .slider {
+  height: 24px;
+}
+
+.cardview__volume .slider__track {
+  height: 5px;
+  background: var(--line-strong);
+}
+
+.cardview__volume .slider__fill,
+.cardview__volume .slider__thumb {
+  background: var(--accent);
+}
+
+.cardview__volume .slider__thumb {
+  opacity: 1;
+  width: 11px;
+  height: 11px;
+}
+
+.cardview__volume-value {
+  width: 26px;
+  flex: none;
+  text-align: right;
+  font-size: 11px;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Small square: no artwork, progress or volume. Room, track, artist and play/pause only. */
+@container somas-card (max-width: 260px) and (max-height: 260px) {
+  .cardview__inner {
+    padding: 12px;
+  }
+  .cardview__bar,
+  .cardview__art,
+  .cardview__seek,
+  .cardview__volume,
+  .cardview__prev,
+  .cardview__next {
+    display: none;
+  }
+  .cardview__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "meta play";
+    align-items: center;
+    align-content: center;
+    column-gap: 10px;
+    row-gap: 0;
+  }
+  .cardview__meta {
+    grid-area: meta;
+    text-align: left;
+  }
+  .cardview__kicker {
+    display: block;
+  }
+  .cardview__title {
+    font-size: 14.5px;
+    line-height: 1.2;
+  }
+  .cardview__sub {
+    font-size: 11.5px;
+    margin-top: 2px;
+  }
+  .cardview__controls {
+    grid-area: play;
+  }
+  .cardview__play {
+    width: 42px;
+    height: 42px;
+  }
+  .cardview__play svg {
+    width: 19px;
+    height: 19px;
+  }
+}
+
+/* Wide but short strip: artwork on the left, text in the middle, play/pause on the right. */
+@container somas-card (max-height: 260px) and (min-width: 261px) {
+  .cardview__inner {
+    padding: 12px 14px;
+  }
+  .cardview__bar,
+  .cardview__volume,
+  .cardview__prev,
+  .cardview__next,
+  .cardview__times {
+    display: none;
+  }
+  .cardview__body {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    grid-template-areas:
+      "art meta play"
+      "art seek seek";
+    align-items: center;
+    align-content: center;
+    column-gap: 12px;
+    row-gap: 4px;
+  }
+  .cardview__art {
+    grid-area: art;
+    width: min(calc(100cqh - 24px), 100px);
+    height: min(calc(100cqh - 24px), 100px);
+    align-self: center;
+    border-radius: 10px;
+  }
+  .cardview__meta {
+    grid-area: meta;
+    text-align: left;
+    align-self: end;
+  }
+  .cardview__kicker {
+    display: block;
+  }
+  .cardview__title {
+    font-size: clamp(14px, 4.2cqw, 19px);
+    line-height: 1.2;
+    -webkit-line-clamp: 1;
+  }
+  .cardview__sub {
+    margin-top: 1px;
+    font-size: 12px;
+  }
+  .cardview__controls {
+    grid-area: play;
+  }
+  .cardview__play {
+    width: 48px;
+    height: 48px;
+  }
+  .cardview__play svg {
+    width: 21px;
+    height: 21px;
+  }
+  .cardview__seek {
+    grid-area: seek;
+    align-self: start;
+  }
+  .cardview__seek .slider {
+    height: 12px;
+  }
+  .cardview__seek .slider__track {
+    height: 3px;
+  }
+  .cardview__seek .slider__thumb {
+    display: none;
+  }
+}
+
+/* Tall and narrow: artwork above the text, controls near the bottom, no volume or settings. */
+@container somas-card (max-width: 260px) and (min-height: 261px) {
+  .cardview__inner {
+    padding: 12px;
+    gap: 8px;
+  }
+  .cardview__bar {
+    min-height: 26px;
+  }
+  .cardview__room {
+    max-width: 100%;
+    padding: 4px 9px;
+    font-size: 11.5px;
+  }
+  .cardview__brand,
+  .cardview__settings,
+  .cardview__volume,
+  .cardview__times {
+    display: none;
+  }
+  .cardview__body {
+    justify-content: flex-start;
+    gap: 8px;
+  }
+  .cardview__art {
+    width: min(calc(100cqh - 215px), calc(100cqw - 24px));
+    height: min(calc(100cqh - 215px), calc(100cqw - 24px));
+    align-self: flex-start;
+    border-radius: 10px;
+  }
+  .cardview__meta {
+    text-align: left;
+    padding: 0 2px;
+  }
+  .cardview__title {
+    font-size: 16px;
+  }
+  .cardview__sub {
+    font-size: 12px;
+  }
+  .cardview__seek .slider {
+    height: 16px;
+  }
+  .cardview__seek .slider__track {
+    height: 3px;
+  }
+  .cardview__seek .slider__thumb {
+    display: none;
+  }
+  .cardview__controls {
+    margin-top: auto;
+    gap: 6px;
+  }
+  .cardview__ctrl {
+    width: 34px;
+    height: 34px;
+  }
+  .cardview__play {
+    width: 48px;
+    height: 48px;
+  }
+  .cardview__play svg {
+    width: 21px;
+    height: 21px;
+  }
+}
+
+/* Medium panel: keep the vertical layout but drop the volume row and shrink the artwork. */
+@container somas-card (min-width: 261px) and (max-width: 520px) and (min-height: 261px) and (max-height: 440px) {
+  .cardview__volume {
+    display: none;
+  }
+  .cardview__art {
+    width: min(calc(100cqh - 185px), calc(100cqw - 40px));
+    height: min(calc(100cqh - 185px), calc(100cqw - 40px));
+  }
+  .cardview__title {
+    font-size: clamp(15px, 4.2cqw, 19px);
+  }
+  .cardview__controls {
+    gap: 12px;
+  }
+  .cardview__play {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+/* Wide panel: artwork on the left, the full controls in a column on the right. */
+@container somas-card (min-width: 521px) and (min-height: 261px) {
+  .cardview__inner {
+    padding: clamp(14px, 3.6cqh, 22px) clamp(16px, 3cqw, 28px);
+    gap: clamp(8px, 2.4cqh, 14px);
+  }
+  .cardview__body {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto;
+    align-items: center;
+    align-content: center;
+    column-gap: clamp(16px, 4cqw, 34px);
+    row-gap: clamp(5px, 1.5cqh, 11px);
+  }
+  .cardview__art {
+    grid-column: 1;
+    grid-row: 1 / span 4;
+    width: min(calc(100cqh - 76px), calc(100cqw - 340px), 320px);
+    height: min(calc(100cqh - 76px), calc(100cqw - 340px), 320px);
+    align-self: center;
+    border-radius: 14px;
+  }
+  .cardview__meta {
+    grid-column: 2;
+    text-align: left;
+  }
+  .cardview__kicker {
+    display: none;
+  }
+  .cardview__title {
+    font-size: clamp(18px, 4cqw, 26px);
+  }
+  .cardview__sub {
+    font-size: clamp(12px, 2.4cqw, 15px);
+  }
+  .cardview__seek {
+    grid-column: 2;
+  }
+  .cardview__seek .slider {
+    height: 22px;
+  }
+  .cardview__controls {
+    grid-column: 2;
+    justify-content: flex-start;
+    gap: clamp(8px, 2.4cqw, 18px);
+  }
+  .cardview__ctrl {
+    width: 40px;
+    height: 40px;
+  }
+  .cardview__play {
+    width: 54px;
+    height: 54px;
+  }
+  .cardview__volume {
+    grid-column: 2;
+  }
+}
+
+/* The Connect screen inside a small card still scrolls instead of being cut off. */
+:root[data-embed="1"] .connect {
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  align-items: flex-start;
+  padding: 18px 16px;
+  container-type: size;
+  container-name: somas-connect;
+}
+
+:root[data-embed="1"] .connect__inner {
+  max-width: 100%;
+}
+
+:root[data-embed="1"] .connect__glow {
+  width: 110cqw;
+  height: 110cqw;
+}
+
+@container somas-connect (max-width: 300px) {
+  .connect__headline {
+    margin-top: 8px;
+    font-size: 17px;
+  }
+  .connect__tagline,
+  .connect__foot,
+  .connect__divider,
+  .connect__find,
+  .connect__switch,
+  .connect__logo {
+    display: none;
+  }
+  .connect__brand {
+    gap: 6px;
+  }
+  .connect__badge {
+    font-size: 9px;
+  }
+  .connect__form {
+    margin-top: 10px;
+  }
+  .field {
+    margin-bottom: 8px;
+    gap: 4px;
+  }
+  .field input {
+    height: 36px;
+    font-size: 13px;
+  }
+  .field__hint {
+    display: none;
+  }
+  .btn {
+    height: 36px;
+    font-size: 13px;
+  }
+}
+
+@container somas-connect (max-height: 260px) {
+  .connect__inner {
+    width: 100%;
+  }
+  .connect__headline,
+  .connect__tagline,
+  .connect__foot,
+  .connect__divider,
+  .connect__find,
+  .connect__switch {
+    display: none;
+  }
+  .connect__form {
+    margin-top: 8px;
+  }
+  .field {
+    margin-bottom: 6px;
+  }
+  .field__hint {
+    display: none;
+  }
+  .field input,
+  .btn {
+    height: 34px;
+  }
+  .connect__brand {
+    flex-wrap: nowrap;
+  }
+  .connect__logo {
+    font-size: 20px;
+  }
+}
